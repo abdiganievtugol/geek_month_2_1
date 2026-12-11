@@ -35,7 +35,7 @@ mage=Mage("Samuke",1,5,5,7)
 print("Выберите героя:")
 print("Warrior / Mage / Assassin")
 a = input()
-if a=="Warrior":
+if a=="Warriojr":
 
 
 
