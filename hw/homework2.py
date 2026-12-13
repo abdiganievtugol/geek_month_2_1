@@ -54,7 +54,7 @@ else:
     enemy.attack()
     print()
     if type(player) is type(enemy):
-        print("Draw")
+        print("draw")
     elif win_against[type(player)] is type(enemy):
         print("You Win")
     else:
