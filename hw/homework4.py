@@ -5,10 +5,34 @@ rates = {
    "RUB": 1.2
 }
 class Money:
-    def __init__(self,amount,currency: float|int):
+    def __init__(self,amount,currency):
         self.amount = amount
         self.currency = currency
-    def convert_to_kgs(self):
-        for i in list(rates.keys()):
-            if i == "KGS":
-                only_som=rates[i]
+    def to_kgs(self):
+        return Money(self.amount * rates[self.currency],self.currency)
+    def __add__(self,other):
+        left = self.to_kgs()
+        right = other.to_kgs()
+        return left.amount + right.amount
+    def __sub__(self,other):
+        left = self.to_kgs()
+        right = other.to_kgs()
+        return Money(left.amount - right.amount,"KGS")
+    def __mul__(self,other):
+        left = self.to_kgs()
+        return Money(left.amount * other,"KGS")
+    def __truediv__(self,other):
+        left = self.to_kgs()
+        return Money(left.amount / other,"KGS")
+    def __str__(self):
+        return f"{self.amount} {self.currency}"
+
+money1 = Money(100, "USD")
+money2 = Money(5000, "KGS")
+print(money1-money2)
+
+
+
+
+
+
