@@ -14,5 +14,5 @@ class D(B, C):
         super().action()
         print("D")
 test_obj = D()
-
+print(D.__mro__)
 test_obj.action()
