@@ -13,7 +13,7 @@ class Money:
     def __add__(self,other):
         left = self.to_kgs()
         right = other.to_kgs()
-        return left.amount + right.amount
+        return Money(left.amount + right.amount,"KGS")
     def __sub__(self,other):
         left = self.to_kgs()
         right = other.to_kgs()
@@ -29,7 +29,7 @@ class Money:
 
 money1 = Money(100, "USD")
 money2 = Money(5000, "KGS")
-print(money1-money2)
+print(money1+money2)
 
 
 
